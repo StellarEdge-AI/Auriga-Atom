@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auriga-atom"
+version = "1.0.0"
+description = "Inference for Auriga Atom, a two-arm vision-language-action model"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.2.0",
+    "huggingface-hub>=1.3.0,<2",
+    "tokenizers==0.22.2",
+    "torchdiffeq==0.2.5",
+    "safetensors>=0.6.2,<1",
+    "numpy==1.26.4",
+    "Pillow==11.3.0",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "ruff>=0.11"]
+
+[tool.setuptools.packages.find]
+include = ["auriga_atom*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
